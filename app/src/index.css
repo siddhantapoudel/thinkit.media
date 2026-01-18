@@ -1,0 +1,412 @@
+/* Custom Fonts */
+@font-face {
+  font-family: 'Reckless Bold';
+  src: url('/fonts/Reckless/Reckless Standard M/RecklessStandardM-TRIAL-Medium.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Neue Haas Grotesk';
+  src: url('/fonts/neue-haas-grotesk/neuehaasgrotdisp-55roman-trial.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Neue Haas Grotesk';
+  src: url('/fonts/neue-haas-grotesk/neuehaasgrotdisp-55roman-trial.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Neue Haas Grotesk';
+  src: url('/fonts/neue-haas-grotesk/neuehaasgrotdisp-65medium-trial.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 95.3%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 84.7%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 84.7%;
+    --muted-foreground: 0 0% 47.8%;
+    --accent: 209 100% 47.8%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 70% 55.1%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 84.7%;
+    --input: 0 0% 84.7%;
+    --ring: 209 100% 47.8%;
+    --radius: 0px;
+
+    /* Custom Design Tokens */
+    --ease-expo-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-expo-in: cubic-bezier(0.7, 0, 0.84, 0);
+    --ease-elastic: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-dramatic: cubic-bezier(0.87, 0, 0.13, 1);
+    --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --color-link-blue: #0082f3;
+    --color-error-red: #e23939;
+    --color-accent-glow: rgba(0, 130, 243, 0.3);
+    --color-bg-gray: #f3f3f3;
+    --color-border-gray: #d8d8d8;
+    --color-text-gray: #7a7a7a;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-[#f3f3f3] text-foreground;
+    font-family: 'Neue Haas Grotesk', Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #000;
+    color: #fff;
+  }
+}
+
+@layer components {
+
+  /* Display Typography */
+  .font-display {
+    font-family: 'Reckless Bold', serif;
+  }
+
+  .font-body {
+    font-family: 'Neue Haas Grotesk', sans-serif;
+  }
+
+  .text-display-1 {
+    font-size: clamp(3rem, 10vw, 10rem);
+    line-height: 0.8;
+    letter-spacing: -2px;
+  }
+
+  .text-display-2 {
+    font-size: clamp(2rem, 5vw, 5rem);
+    line-height: 0.8;
+    letter-spacing: -2px;
+  }
+
+  .text-h1 {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    line-height: 0.8;
+    letter-spacing: -2px;
+  }
+
+  .text-h2 {
+    font-size: clamp(2rem, 4vw, 4rem);
+    line-height: 0.8;
+    letter-spacing: -2px;
+  }
+
+  .text-h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+    line-height: 0.8;
+    letter-spacing: -1px;
+  }
+
+  .text-h4 {
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .text-large {
+    font-size: clamp(1.25rem, 2vw, 2rem);
+    line-height: 1.2;
+  }
+
+  .text-medium {
+    font-size: clamp(1rem, 1.25vw, 1.25rem);
+    line-height: 1.2;
+  }
+
+  /* Marquee Animation */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+
+  .animate-marquee-fast {
+    animation: marquee 15s linear infinite;
+  }
+
+  /* Floating Animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-15px);
+    }
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Orbital Ring Animation */
+  @keyframes orbit {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .animate-orbit {
+    animation: orbit 8s linear infinite;
+  }
+
+  /* Pulse Glow Animation */
+  @keyframes pulse-glow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgba(0, 130, 243, 0);
+    }
+
+    50% {
+      box-shadow: 0 0 20px 5px rgba(0, 130, 243, 0.3);
+    }
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 3s ease-in-out infinite;
+  }
+
+  /* Text Reveal Animation */
+  @keyframes text-reveal {
+    0% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-text-reveal {
+    animation: text-reveal 0.6s var(--ease-expo-out) forwards;
+  }
+
+  /* Blur In Animation */
+  @keyframes blur-in {
+    0% {
+      filter: blur(20px);
+      opacity: 0;
+    }
+
+    100% {
+      filter: blur(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-blur-in {
+    animation: blur-in 0.6s var(--ease-smooth) forwards;
+  }
+
+  /* Scale In Animation */
+  @keyframes scale-in {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.5s var(--ease-bounce) forwards;
+  }
+
+  /* Slide In Right Animation */
+  @keyframes slide-in-right {
+    0% {
+      transform: translateX(100px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slide-in-right 0.8s var(--ease-expo-out) forwards;
+  }
+
+  /* Slide In Left Animation */
+  @keyframes slide-in-left {
+    0% {
+      transform: translateX(-30px);
+      opacity: 0;
+    }
+
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slide-in-left 0.4s var(--ease-expo-out) forwards;
+  }
+
+  /* Draw Line Animation */
+  @keyframes draw-line {
+    0% {
+      transform: scaleX(0);
+    }
+
+    100% {
+      transform: scaleX(1);
+    }
+  }
+
+  .animate-draw-line {
+    animation: draw-line 0.8s var(--ease-expo-out) forwards;
+    transform-origin: center;
+  }
+
+  /* Underline Hover Effect */
+  .hover-underline {
+    position: relative;
+  }
+
+  .hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background-color: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s var(--ease-expo-out);
+  }
+
+  .hover-underline:hover::after {
+    transform: scaleX(1);
+  }
+
+  /* Magnetic Button Effect */
+  .magnetic-btn {
+    transition: transform 0.3s var(--ease-smooth);
+  }
+
+  /* 3D Card Effect */
+  .card-3d {
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: transform 0.3s ease-out;
+  }
+
+  .card-3d:hover {
+    transform: rotateX(var(--rotateX, 0deg)) rotateY(var(--rotateY, 0deg)) translateZ(20px);
+  }
+
+  /* Glass Morphism */
+  .glass {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background-color: rgba(255, 255, 255, 0.9);
+  }
+
+  /* Scroll Progress Bar */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background-color: #0082f3;
+    transform-origin: left;
+    z-index: 9999;
+  }
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .particle-system {
+    display: none;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f3f3f3;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #333;
+}
